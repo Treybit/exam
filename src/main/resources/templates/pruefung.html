@@ -49,22 +49,30 @@
     <table class="table">
         <thead>
         <tr>
-            <th>Nummer</th>
-            <th>Frage</th>
-            <th>Lösung</th>
+            <th>Überschrift</th>
             <th>Punkte</th>
             <th>Bearbeiten</th>
             <th>Löschen</th>
         </tr>
         </thead>
         <tbody>
-        <tr>
-            <td>1</td>
-            <td>Was ist die Hauptstadt von Deutschland?</td>
-            <td>Berlin</td>
-            <td>10</td>
-            <td><a href="">Bearbeiten</a></td>
-            <td><a href="">Löschen</a></td>
+        <tr th:each="frage : ${pruefung.fragen}">
+            <td th:text="${frage.ueberschrift}">Überschrift</td>
+            <td th:text="${frage.punkte}">Punkte</td>
+            <td>
+                <a th:href="@{/pruefung/{pruefungId}/frage/{frageId}(
+                    pruefungId=${pruefung.id},
+                    frageId=${frage.id})}">
+                    Öffnen
+                </a>
+            </td>
+            <td>
+                <a th:href="@{/pruefung/{pruefungId}/frage/loeschen/{frageId}(
+                    pruefungId=${pruefung.id},
+                    frageId=${frage.id})}">
+                    Löschen
+                </a>
+            </td>
         </tr>
         </tbody>
     </table>

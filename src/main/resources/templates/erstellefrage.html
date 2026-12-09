@@ -19,20 +19,33 @@
     <h1>Frage erstellen</h1>
     <p>Hier kannst du eine neue Frage hinzufügen/erstellen:</p>
 
-    <form action="post">
+    <form th:action="@{/pruefung/{id}/frage/erstellen(id=${pruefungId})}"
+          th:object="${frageForm}"
+          method="post">
 
-        <p><label for="frage">Frage:</label></p>
-        <textarea id="frage" name="frage" rows="4" cols="50"></textarea>
-        <p><label for="loesung">Musterlösung/Antwort:</label></p>
-        <textarea id="loesung" name="loesung" rows="4" cols="50"></textarea>
+        <p><label for="ueberschrift">Überschrift:</label></p>
+        <input type="text" id="ueberschrift" name="ueberschrift" th:field="*{ueberschrift}">
+        <p class="text-danger" th:if="${#fields.hasErrors('ueberschrift')}">
+            Überschrift eingeben
+        </p>
+        <p><label for="aufgabenstellung">Frage (Markdown):</label></p>
+        <textarea id="aufgabenstellung" name="aufgabenstellung" rows="4" cols="50" th:field="*{aufgabenstellung}"></textarea>
+        <p class="text-danger" th:if="${#fields.hasErrors('aufgabenstellung')}">
+            Aufgabenstellung eingeben
+        </p>
+        <p><label for="loesung">Musterlösung/Antwort (Markdown):</label></p>
+        <textarea id="loesung" name="loesung" rows="4" cols="50" th:field="*{loesung}"></textarea>
+
         <p>
             <label for="punkte">Punkte:</label>
-            <input type="number" id="punkte" name="punkte">
+            <input type="number" id="punkte" name="punkte" th:field="*{punkte}">
+        <p class="text-danger" th:if="${#fields.hasErrors('punkte')}">
+            Punkte eingeben (nur positive Zahlen)
         </p>
 
         <p>
             <button type="submit" class="btn btn-secondary">Erstellen</button>
-            <a href="">Abbrechen</a>
+            <a th:href="@{/pruefung/{id}(id=${pruefungId})}">Abbrechen</a>
         </p>
 
     </form>

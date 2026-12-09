@@ -34,8 +34,9 @@ public class PruefungService {
         return pruefungRepo.findePruefungMitId(id);
     }
 
-    public void frageHinzufuegen(FrageForm frageForm, UUID id){
-        Optional<Pruefung> pruefung = findePruefungMitId(id);
+    public void frageHinzufuegen(FrageForm frageForm, UUID pruefungsId){
+
+        Optional<Pruefung> pruefung = findePruefungMitId(pruefungsId);
         if(pruefung.isEmpty()){
             //Wenn keine Pürfung dazu existiert erstmal ignorieren. Hier muss später irgendwie eine Exception fliegen
             return;
@@ -45,6 +46,22 @@ public class PruefungService {
                 frageForm.getAufgabenstellung(),
                 frageForm.getLoesung(),
                 frageForm.getPunkte());
+    }
+
+    public void frageEntfernen(UUID pruefungsId, UUID frageId){
+
+        Optional<Pruefung> pruefung = findePruefungMitId(pruefungsId);
+        if(pruefung.isEmpty()){
+            //Wenn keine Pürfung dazu existiert erstmal ignorieren. Hier muss später irgendwie eine Exception fliegen
+            return;
+        }
+        pruefung.get().removeFrage(frageId);
+    }
+
+    public void frageFindenMitId(UUID pruefungsId, UUID frageId) {
+        throw new UnsupportedOperationException(
+                "Diese Funktion ist noch nicht implementiert."
+        );
     }
 
 }

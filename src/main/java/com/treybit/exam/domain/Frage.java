@@ -44,6 +44,14 @@ class Frage {
         return punkte;
     }
 
+    public String getUeberschrift() {
+        return ueberschrift;
+    }
+
+    public void setId(UUID id) {
+        this.id = id;
+    }
+
     public void setUeberschrift(String ueberschrift) {
         this.ueberschrift = ueberschrift;
     }

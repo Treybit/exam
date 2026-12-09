@@ -53,7 +53,7 @@ public class Pruefung {
         return erstelltVon;
     }
 
-    //Alles mit dem Objekt Fragen:
+    //Alles mit dem Objekt Frage:
 
     public int getAnzahlFragen(){
         return fragen.size();

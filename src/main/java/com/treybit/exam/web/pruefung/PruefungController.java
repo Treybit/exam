@@ -3,6 +3,7 @@ package com.treybit.exam.web.pruefung;
 import com.treybit.exam.domain.Pruefung;
 import com.treybit.exam.service.PruefungService;
 import com.treybit.exam.web.exception.PruefungNichtGefundenException;
+import com.treybit.exam.web.frage.FrageForm;
 import jakarta.validation.Valid;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -89,6 +90,36 @@ public class PruefungController {
         pruefungService.loeschePruefungMitId(id);
 
         return "redirect:/pruefungen";
+    }
+
+    //Fragen
+    @GetMapping("/pruefung/{pruefungId}/frage/erstellen")
+    public String erstelleFrage(@PathVariable UUID pruefungId, Model model) {
+
+        // Prüfen, ob die Prüfung existiert
+        if (pruefungService.findePruefungMitId(pruefungId).isEmpty()) {
+            throw new PruefungNichtGefundenException();
+        }
+
+        model.addAttribute("pruefungId", pruefungId);
+        model.addAttribute("frageForm", new FrageForm());
+        return "erstellefrage";
+    }
+
+    @PostMapping("/pruefung/{pruefungId}/frage/erstellen")
+    public String erstelleFrage(@PathVariable UUID pruefungId,
+                                @Valid FrageForm frageForm,
+                                Errors errors,
+                                Model model) {
+
+        if (errors.hasErrors()) {
+            model.addAttribute("pruefungId", pruefungId);
+            return "erstellefrage";
+        }
+
+        pruefungService.frageHinzufuegen(frageForm, pruefungId);
+
+        return "redirect:/pruefung/" + pruefungId;
     }
 
 }
