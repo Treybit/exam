@@ -1,6 +1,5 @@
 package com.treybit.exam.service;
 
-import com.treybit.exam.domain.Frage;
 import com.treybit.exam.domain.Pruefung;
 import com.treybit.exam.web.frage.FrageForm;
 import org.springframework.stereotype.Service;
