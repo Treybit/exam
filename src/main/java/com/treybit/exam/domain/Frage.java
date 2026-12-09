@@ -40,7 +40,7 @@ class Frage {
         return loesung;
     }
 
-    public float getPunkte() {
+    public int getPunkte() {
         return punkte;
     }
 

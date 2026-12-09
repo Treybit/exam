@@ -35,6 +35,9 @@
         </p>
         <p><label for="loesung">Musterlösung/Antwort (Markdown):</label></p>
         <textarea id="loesung" name="loesung" rows="4" cols="50" th:field="*{loesung}"></textarea>
+        <p class="text-danger" th:if="${#fields.hasErrors('loesung')}">
+            Musterlösung eingeben. Wenn keine da ist, bitte dies hier notieren.
+        </p>
 
         <p>
             <label for="punkte">Punkte:</label>

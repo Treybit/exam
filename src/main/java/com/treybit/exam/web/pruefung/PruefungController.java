@@ -122,4 +122,5 @@ public class PruefungController {
         return "redirect:/pruefung/" + pruefungId;
     }
 
+
 }

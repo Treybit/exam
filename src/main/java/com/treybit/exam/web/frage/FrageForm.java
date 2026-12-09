@@ -14,6 +14,7 @@ public class FrageForm {
     private String ueberschrift;
     @NotBlank(message="Frage darf nicht leer sein")
     private String aufgabenstellung;
+    @NotBlank(message = "Musterlösung darf nicht leer sein")
     private String loesung;
     @NotNull(message = "Es müssen Punkte angegeben werden")
     @Positive(message = "Punkte müssen eine positive ganze Zahl sein")
