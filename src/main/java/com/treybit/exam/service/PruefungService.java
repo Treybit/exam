@@ -1,5 +1,6 @@
 package com.treybit.exam.service;
 
+import com.treybit.exam.domain.Frage;
 import com.treybit.exam.domain.Pruefung;
 import com.treybit.exam.web.frage.FrageForm;
 import org.springframework.stereotype.Service;
@@ -58,10 +59,9 @@ public class PruefungService {
         pruefung.get().removeFrage(frageId);
     }
 
-    public void frageFindenMitId(UUID pruefungsId, UUID frageId) {
-        throw new UnsupportedOperationException(
-                "Diese Funktion ist noch nicht implementiert."
-        );
+    public Optional<Frage> findeFrageMitId(UUID pruefungsId, UUID frageId) {
+        return pruefungRepo.findePruefungMitId(pruefungsId)
+                .flatMap(p -> p.findeFrage(frageId));
     }
 
 

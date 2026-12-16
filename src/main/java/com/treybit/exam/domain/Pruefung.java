@@ -7,6 +7,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 import java.util.UUID;
+import java.util.Optional;
+
 
 //AggregatRoot //Benötige ich ein PrüfungsBuilder??
 public class Pruefung {
@@ -73,6 +75,12 @@ public class Pruefung {
         //Fehlerbehandlung
         Frage frage = fragen.stream().filter(f -> f.getId().equals(id)).findFirst().orElseThrow();
         fragen.remove(frage);
+    }
+
+    public Optional<Frage> findeFrage(UUID frageId) {
+        return fragen.stream()
+                .filter(f -> f.getId().equals(frageId))
+                .findFirst();
     }
 
     @Override

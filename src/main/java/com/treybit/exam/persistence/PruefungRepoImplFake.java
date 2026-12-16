@@ -39,7 +39,6 @@ public class PruefungRepoImplFake implements PruefungRepo {
                 Community wichtig sind.
                 """,
                 """
-                ## Musterlösung
         
                 Ein Discord-Moderator übernimmt verschiedene Aufgaben:
         
@@ -74,7 +73,6 @@ public class PruefungRepoImplFake implements PruefungRepo {
                 4. Wie verhinderst du eine erneute Eskalation?
                 """,
                 """
-                ## Musterlösung
         
                 **1. Situation beruhigen**
         
@@ -125,7 +123,6 @@ public class PruefungRepoImplFake implements PruefungRepo {
                 3. Welche Konsequenzen kann der Missbrauch von Moderationsrechten haben?
                 """,
                 """
-                ## Musterlösung
         
                 **1. Objektiv handeln**
         

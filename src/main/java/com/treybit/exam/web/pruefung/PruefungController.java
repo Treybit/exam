@@ -1,8 +1,10 @@
 package com.treybit.exam.web.pruefung;
 
+import com.treybit.exam.domain.Frage;
 import com.treybit.exam.domain.Pruefung;
 import com.treybit.exam.service.PruefungService;
 import com.treybit.exam.web.exception.PruefungNichtGefundenException;
+import com.treybit.exam.web.frage.FrageDTO;
 import com.treybit.exam.web.frage.FrageForm;
 import jakarta.validation.Valid;
 import org.springframework.stereotype.Controller;
@@ -122,5 +124,23 @@ public class PruefungController {
         return "redirect:/pruefung/" + pruefungId;
     }
 
+    //Frage aufrufen
+    @GetMapping("/pruefung/{pruefungId}/frage/{frageId}")
+    public String frage(Model model, @PathVariable UUID pruefungId, @PathVariable UUID frageId){
 
+        Optional<Frage> frageOptional =
+                pruefungService.findeFrageMitId(pruefungId, frageId);
+
+        //Prüfen ob Frage überhaupt existiert
+        if (frageOptional.isPresent()) {
+
+            FrageDTO frageDTO = new FrageDTO(frageOptional.get());
+            model.addAttribute("frage", frageDTO);
+
+            return "frage";
+        }
+        else{
+            throw new PruefungNichtGefundenException();
+        }
+    }
 }

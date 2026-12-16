@@ -3,8 +3,9 @@ package com.treybit.exam.domain;
 import java.util.Objects;
 import java.util.UUID;
 
+//Vielleicht als Record und dann Public?
 //Entität
-class Frage {
+public class Frage {
     private UUID id;
     private String ueberschrift;
     private String aufgabenstellung;
