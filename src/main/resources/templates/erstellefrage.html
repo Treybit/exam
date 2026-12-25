@@ -33,9 +33,9 @@
         <p class="text-danger" th:if="${#fields.hasErrors('aufgabenstellung')}">
             Aufgabenstellung eingeben
         </p>
-        <p><label for="loesung">Musterlösung/Antwort (Markdown):</label></p>
-        <textarea id="loesung" name="loesung" rows="4" cols="50" th:field="*{loesung}"></textarea>
-        <p class="text-danger" th:if="${#fields.hasErrors('loesung')}">
+        <p><label for="musterloesung">Musterlösung/Antwort (Markdown):</label></p>
+        <textarea id="musterloesung" name="musterloesung" rows="4" cols="50" th:field="*{musterloesung}"></textarea>
+        <p class="text-danger" th:if="${#fields.hasErrors('musterloesung')}">
             Musterlösung eingeben. Wenn keine da ist, bitte dies hier notieren.
         </p>
 

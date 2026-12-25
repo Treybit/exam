@@ -3,7 +3,7 @@ package com.treybit.exam.web.pruefung;
 import com.treybit.exam.domain.pruefung.FrageDetails;
 import com.treybit.exam.domain.pruefung.Pruefung;
 import com.treybit.exam.service.PruefungService;
-import com.treybit.exam.web.exception.PruefungNichtGefundenException;
+import com.treybit.exam.service.exception.PruefungNichtGefundenException;
 import com.treybit.exam.web.frage.FrageDTO;
 import com.treybit.exam.web.frage.FrageForm;
 import jakarta.validation.Valid;

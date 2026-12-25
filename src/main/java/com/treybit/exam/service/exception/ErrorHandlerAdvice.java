@@ -1,4 +1,4 @@
-package com.treybit.exam.web.exception;
+package com.treybit.exam.service.exception;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.ControllerAdvice;

@@ -2,9 +2,6 @@ package com.treybit.exam.service;
 
 import com.treybit.exam.domain.pruefung.FrageDetails;
 import com.treybit.exam.domain.pruefung.Pruefung;
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
-import jakarta.validation.constraints.Positive;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
