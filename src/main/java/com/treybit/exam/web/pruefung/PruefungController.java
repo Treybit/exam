@@ -143,4 +143,26 @@ public class PruefungController {
         }
     }
 
+    //Frage löschen
+    @GetMapping("/pruefung/{pruefungId}/frage/loeschen/{frageId}")
+    public String loescheFrage(Model model, @PathVariable UUID pruefungId, @PathVariable UUID frageId){
+
+        Optional<FrageDetails> frageDetails = pruefungService.findeFrageMitId(pruefungId, frageId);
+        Optional<Pruefung> pruefung = pruefungService.findePruefungMitId(pruefungId);
+        if(frageDetails.isEmpty() || pruefung.isEmpty()){
+            return "404";
+        }
+        model.addAttribute("frage", frageDetails.get());
+        model.addAttribute("pruefung", pruefung.get());
+
+        return "loeschefrage";
+    }
+
+    @PostMapping("/pruefung/{pruefungId}/frage/loeschen/{frageId}")
+    public String loescheFrage(@PathVariable UUID pruefungId, @PathVariable UUID frageId){
+
+        pruefungService.frageEntfernen(pruefungId, frageId);
+        return "redirect:/pruefung/" + pruefungId;
+    }
+
 }
