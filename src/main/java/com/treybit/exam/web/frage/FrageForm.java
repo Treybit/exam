@@ -11,7 +11,7 @@ public class FrageForm {
     @NotBlank(message="Frage darf nicht leer sein")
     private String aufgabenstellung;
     @NotBlank(message = "Musterlösung darf nicht leer sein")
-    private String loesung;
+    private String musterloesung;
     @NotNull(message = "Es müssen Punkte angegeben werden")
     @Positive(message = "Punkte müssen eine positive ganze Zahl sein")
     private int punkte;
@@ -24,8 +24,8 @@ public class FrageForm {
         this.aufgabenstellung = aufgabenstellung;
     }
 
-    public String getLoesung() {
-        return loesung;
+    public String getMusterloesung() {
+        return musterloesung;
     }
 
     public String getUeberschrift() {
@@ -36,8 +36,8 @@ public class FrageForm {
         this.ueberschrift = ueberschrift;
     }
 
-    public void setLoesung(String loesung) {
-        this.loesung = loesung;
+    public void setMusterloesung(String musterloesung) {
+        this.musterloesung = musterloesung;
     }
 
     public int getPunkte() {

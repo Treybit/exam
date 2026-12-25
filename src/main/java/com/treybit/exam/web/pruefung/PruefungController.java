@@ -118,7 +118,8 @@ public class PruefungController {
             return "erstellefrage";
         }
 
-        pruefungService.frageHinzufuegen(frageForm, pruefungId);
+        pruefungService.frageHinzufuegen(frageForm.getUeberschrift(), frageForm.getAufgabenstellung(),
+                frageForm.getMusterloesung(), frageForm.getPunkte(), pruefungId);
 
         return "redirect:/pruefung/" + pruefungId;
     }

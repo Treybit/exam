@@ -2,7 +2,9 @@ package com.treybit.exam.service;
 
 import com.treybit.exam.domain.pruefung.FrageDetails;
 import com.treybit.exam.domain.pruefung.Pruefung;
-import com.treybit.exam.web.frage.FrageForm;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Positive;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
@@ -35,7 +37,8 @@ public class PruefungService {
         return pruefungRepo.findePruefungMitId(id);
     }
 
-    public void frageHinzufuegen(FrageForm frageForm, UUID pruefungsId){
+    public void frageHinzufuegen(String ueberschrift, String aufgabenstellung,
+                                 String musterloesung, int punkte, UUID pruefungsId){
 
         Optional<Pruefung> pruefung = findePruefungMitId(pruefungsId);
         if(pruefung.isEmpty()){
@@ -43,10 +46,10 @@ public class PruefungService {
             return;
         }
         pruefung.get().addFrage(UUID.randomUUID(),
-                frageForm.getUeberschrift(),
-                frageForm.getAufgabenstellung(),
-                frageForm.getLoesung(),
-                frageForm.getPunkte());
+                ueberschrift,
+                aufgabenstellung,
+                musterloesung,
+                punkte);
     }
 
     public void frageEntfernen(UUID pruefungsId, UUID frageId){
