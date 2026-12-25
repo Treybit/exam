@@ -1,6 +1,6 @@
 package com.treybit.exam.web.pruefung;
 
-import com.treybit.exam.domain.Pruefung;
+import com.treybit.exam.domain.pruefung.Pruefung;
 
 import java.time.LocalDateTime;
 import java.util.UUID;

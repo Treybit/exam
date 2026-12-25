@@ -1,6 +1,6 @@
 package com.treybit.exam.web.pruefung;
 
-import com.treybit.exam.domain.Pruefung;
+import com.treybit.exam.domain.pruefung.Pruefung;
 import jakarta.validation.constraints.NotBlank;
 
 import java.time.LocalDateTime;

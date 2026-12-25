@@ -1,6 +1,6 @@
 package com.treybit.exam.persistence;
 
-import com.treybit.exam.domain.Pruefung;
+import com.treybit.exam.domain.pruefung.Pruefung;
 import com.treybit.exam.service.PruefungRepo;
 import org.springframework.stereotype.Repository;
 

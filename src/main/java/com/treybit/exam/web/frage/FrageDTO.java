@@ -1,6 +1,6 @@
 package com.treybit.exam.web.frage;
 
-import com.treybit.exam.domain.Frage;
+import com.treybit.exam.domain.pruefung.FrageDetails;
 
 import java.util.UUID;
 
@@ -10,16 +10,16 @@ public record FrageDTO(
         UUID id,
         String ueberschrift,
         String aufgabenstellung,
-        String loesung,
+        String musterloesung,
         Integer punkte){
 
-    public FrageDTO(Frage frage) {
+    public FrageDTO(FrageDetails frage) {
         this(
-                frage.getId(),
-                frage.getUeberschrift(),
-                frage.getAufgabenstellung(),
-                frage.getLoesung(),
-                frage.getPunkte()
+                frage.id(),
+                frage.ueberschrift(),
+                frage.aufgabenstellung(),
+                frage.musterloesung(),
+                frage.punkte()
         );
     }
 
@@ -36,7 +36,7 @@ public record FrageDTO(
     }
 
     public String getLoesungHtml(){
-        return convertToHtml(loesung);
+        return convertToHtml(musterloesung);
     }
 
     public String getPunkte(){

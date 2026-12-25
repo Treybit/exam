@@ -1,4 +1,4 @@
-package com.treybit.exam.domain;
+package com.treybit.exam.domain.pruefung;
 
 
 import java.time.LocalDateTime;
@@ -57,30 +57,31 @@ public class Pruefung {
 
     //Alles mit dem Objekt Frage:
 
-    public int getAnzahlFragen(){
+    public int getAnzahlFragen() {
         return fragen.size();
     }
 
-    public List<Frage> getFragen() {
-
-        return fragen.stream().map(Frage::new).toList();
+    public List<FrageDetails> getFragen() {
+        return fragen.stream().map(Frage::details).toList();
     }
 
-    public void addFrage(UUID id, String ueberschrift, String aufgabenstellung, String loesung, int punkte) {
-        fragen.add(new Frage(id, ueberschrift,aufgabenstellung, loesung, punkte));
+    public void addFrage(UUID id, String ueberschrift,
+                         String aufgabenstellung, String loesung, int punkte) {
+        fragen.add(new Frage(id, ueberschrift,
+                aufgabenstellung, loesung, punkte));
     }
 
     public void removeFrage(UUID id) {
+        //Nur löschen, wenn diese ID dort existiert. Gibt boolean zurück.
+        fragen.removeIf(f -> f.id().equals(id));
 
-        //Fehlerbehandlung
-        Frage frage = fragen.stream().filter(f -> f.getId().equals(id)).findFirst().orElseThrow();
-        fragen.remove(frage);
     }
 
-    public Optional<Frage> findeFrage(UUID frageId) {
+    public Optional<FrageDetails> findeFrage(UUID id) {
         return fragen.stream()
-                .filter(f -> f.getId().equals(frageId))
-                .findFirst();
+                .filter(f -> f.id().equals(id))
+                .findFirst()
+                .map(Frage::details);
     }
 
     @Override

@@ -1,6 +1,6 @@
 package com.treybit.exam.service;
 
-import com.treybit.exam.domain.Pruefung;
+import com.treybit.exam.domain.pruefung.Pruefung;
 
 import java.util.List;
 import java.util.Optional;
